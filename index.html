@@ -1,546 +1,745 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eugene Atinbire Ayine-nongre</title>
-<meta name="description" content="Backend engineer in Accra, Ghana. C# / .NET, Angular, healthcare and enterprise systems. Open to remote contract work.">
+<meta name="description" content="Software engineer in Accra, Ghana. I help businesses build backend systems that stay up, keep data accurate and are easy to maintain. Open to remote contract and freelance work.">
+<script>
+  // Theme + js flag before first paint
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    d.classList.add('js');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-html, body { overflow-x: hidden; }
+
+:root[data-theme="light"] {
+  --bg: #FFFFFF; --card: #FFFFFF; --ink: #000000; --body: #4A4A4A; --mid: #6E6E6E; --dim: #A0A0A0; --rule: #E5E5E5;
+  --btn-top: #3A3B40; --btn-bot: #1F2024; --btn-ink: #FFFFFF; --btn-solid: #26272B;
+  --shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+:root[data-theme="dark"] {
+  --bg: #0A0A0A; --card: #171717; --ink: #FFFFFF; --body: #EDEDED; --mid: #B4B4B4; --dim: #666666; --rule: #333333;
+  --btn-top: #E6E7E9; --btn-bot: #BEBFC2; --btn-ink: #0A0A0A; --btn-solid: #FFFFFF;
+  --shadow: none;
+}
+:root {
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 body {
-  background: #fff;
-  color: #111;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--sans);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.2s, color 0.2s;
 }
-
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 1px solid #111; outline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 
-.layout {
-    width: 100%;
+/* ── THE LAYER UNDERNEATH: a dot grid revealed by the cursor ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, var(--dim) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  opacity: 0.75;
+  -webkit-mask-image: radial-gradient(circle 170px at var(--mx, -400px) var(--my, -400px), #000 0%, transparent 100%);
+          mask-image: radial-gradient(circle 170px at var(--mx, -400px) var(--my, -400px), #000 0%, transparent 100%);
+}
+html.xray body::before { -webkit-mask-image: none; mask-image: none; opacity: 0.32; }
+
+.page {
+  position: relative; z-index: 1;
+  max-width: 832px;
+  margin: 0 auto;
+  padding: 72px 24px 170px;
 }
 
-/* ── SIDEBAR ───────────────────────────── */
-.sidebar {
-  position: sticky;
-  top: 0;
-  overflow-y: auto;
-  padding: 18px 0px 18px 0px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.sidebar-name {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 1.85rem;
-  font-weight: 400;
-  line-height: 1.25;
-  color: #111;
-  margin-bottom: 16px;
-}
-
-.sidebar-role {
-  font-size: 15px;
-  color: #555;
-  line-height: 1.5;
-  margin-bottom: 4px;
-}
-
-.sidebar-location {
-  font-size: 15px;
-  color: #999;
-  margin-bottom: 28px;
-}
-
-.sidebar-divider {
-  height: 1px;
-  background: #e8e8e8;
-  margin-bottom: 10px;
-}
-
-.sidebar-avail {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 15px;
-  color: #1a4731;
-  margin-bottom: 14px;
-}
-.avail-dot {
-  width: 7px;
-  height: 7px;
+/* ── THEME TOGGLE ────────────────── */
+.toggle {
+  position: absolute; left: -48px; top: 72px;
+  width: 40px; height: 40px;
   border-radius: 50%;
-  background: #1a4731;
-  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.toggle:hover { border-color: var(--dim); }
+.toggle svg { width: 17px; height: 17px; }
+:root[data-theme="dark"]  .toggle .i-moon { display: none; }
+:root[data-theme="light"] .toggle .i-sun  { display: none; }
+@media (max-width: 1010px) {
+  .toggle { position: fixed; left: auto; right: 16px; top: 16px; z-index: 40; }
 }
 
-.sidebar-links {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-.sidebar-links a {
-  font-size: 14px;
-  color: #555;
-}
-.sidebar-links a:hover { color: #111; }
-.sidebar-links a::after {
-  content: ' ↗';
-  color: #bbb;
-}
-
-.stack-label {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #bbb;
-}
-.stack-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.stack-list span {
-  font-size: 13px;
-  color: #777;
-}
-
-.content {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 32px 96px;
-}
-
-.content-intro {
-  font-size: 17px;
-  color: #333;
-  line-height: 1.75;
-  margin-bottom: 52px;
-  border-bottom: 1px solid #e8e8e8;
-  padding-bottom: 48px;
-}
-
-/* ── SECTIONS ──────────────────────────── */
-.sec {
-  margin-bottom: 52px;
-  padding-bottom: 52px;
-  border-bottom: 1px solid #e8e8e8;
-}
-.sec:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-.sec-heading {
-  font-size: 13px;
-  font-weight: 500;
-  color: #111;
+/* ── INTRO ───────────────────────── */
+.avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--ink);
   margin-bottom: 20px;
 }
+h1 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.lead { margin-bottom: 16px; }
+.lead b { color: var(--ink); font-weight: 600; }
+.lead em { font-style: italic; }
+.lead a { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--rule); transition: border-color 0.2s; }
+.lead a:hover { border-color: var(--ink); }
 
-.prose p {
-  font-size: 15px;
-  color: #444;
-  line-height: 1.75;
-  margin-bottom: 16px;
+/* Words write themselves in */
+.w {
+  display: inline-block;
+  animation: word-in 0.55s var(--ease) both;
+  animation-delay: calc(var(--i) * 14ms + 180ms);
 }
-.prose p:last-child { margin-bottom: 0; }
-.prose strong { color: #111; font-weight: 500; }
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(7px); filter: blur(3px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 10px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.js .status, .js .cta { animation: rise 0.7s var(--ease) var(--intro-end, 1.5s) both; }
 
-/* ── WORK TABLE ────────────────────────── */
-.work-table {
-  width: 100%;
-  border-collapse: collapse;
+.status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mid); margin: 4px 0 18px; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: block; position: relative; }
+.status i::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--ink);
+  animation: ping 2.2s ease-out infinite;
 }
-.work-table thead tr {
-  border-bottom: 1px solid #e8e8e8;
-}
-.work-table th {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #bbb;
-  padding-bottom: 10px;
-  text-align: left;
-}
-.work-table th + th { padding-left: 20px; }
-.work-table td {
-  padding: 15px 0;
-  vertical-align: top;
-  border-bottom: 1px solid #f0f0f0;
-  color: #555;
-  font-size: 14px;
-}
-.work-table tbody tr:last-child td { border-bottom: none; }
-.work-table td + td { padding-left: 20px; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
 
-.td-name {
-  font-weight: 500;
-  color: #111;
-  white-space: nowrap;
-  font-size: 14px;
+.cta {
+  display: inline-flex; align-items: center;
+  height: 38px; padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 500;
+  color: var(--btn-ink);
+  background: linear-gradient(180deg, var(--btn-top), var(--btn-bot));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: opacity 0.2s, transform 0.25s var(--ease);
 }
-.td-what { line-height: 1.55; }
-.td-outcome {
-  white-space: nowrap;
-  font-size: 13px;
-  color: #888;
-}
-.td-status { white-space: nowrap; font-size: 13px; }
-.td-status.s { color: #1a4731; }
-.td-status.b { color: #999; }
-.td-link { text-align: right; }
-.td-link a { color: #bbb; font-size: 15px; }
-.td-link a:hover { color: #111; }
+.cta:hover { opacity: 0.88; }
 
-@media (max-width: 620px) {
-  .work-table thead { display: none; }
-  .work-table, .work-table tbody,
-  .work-table tr, .work-table td { display: block; }
-  .work-table tr {
-    padding: 16px 0;
-    border-bottom: 1px solid #f0f0f0;
-  }
-  .work-table tr:last-child { border-bottom: none; }
-  .work-table td {
-    padding: 2px 0;
-    border-bottom: none;
-  }
-  .work-table td + td { padding-left: 0; }
-  .td-what { display: none; }
-  .td-link { text-align: left; }
+/* ── SECTIONS + SCROLL REVEAL ────── */
+section { margin-top: 112px; scroll-margin-top: 40px; }
+h2 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 20px; }
+
+.js .reveal {
+  opacity: 0; translate: 0 16px;
+  transition: opacity 0.8s var(--ease), translate 0.8s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in { opacity: 1; translate: 0 0; }
+
+/* ── PROJECT CARDS (flip + tilt) ─── */
+.cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.card { width: 176px; height: 136px; perspective: 800px; }
+.tilt {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease), border-color 0.2s;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--card);
+}
+.card:hover .tilt { border-color: var(--dim); }
+.card-in {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease);
+}
+@media (hover: hover) { .card:hover .card-in { transform: rotateY(180deg); } }
+.card:focus-within .card-in,
+.card.flipped .card-in,
+html.xray .card-in { transform: rotateY(180deg); }
+
+.face {
+  position: absolute; inset: 0;
+  padding: 10px 11px 12px;
+  display: flex; flex-direction: column;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.back { transform: rotateY(180deg); }
+.card-icon { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.card-icon svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.card-icon .fill { fill: var(--card); }
+.card-name { font-size: 12px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+.card-desc { font-size: 11px; color: var(--mid); line-height: 1.4; margin-top: 2px; }
+
+.back-label { font: 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.back ul { list-style: none; font-size: 10.5px; line-height: 1.5; color: var(--mid); }
+.back li::before { content: '› '; color: var(--dim); }
+.gh { margin-top: auto; font-size: 11px; font-weight: 500; color: var(--ink); }
+.gh::after { content: ''; position: absolute; inset: 0; }
+@media (max-width: 460px) { .card { width: calc(50% - 4px); } }
+@media (max-width: 380px) { .card { height: 152px; } }
+
+/* ── WRITING ─────────────────────── */
+.list { display: flex; flex-direction: column; gap: 16px; }
+.item { display: flex; align-items: center; gap: 8px; }
+.thumb {
+  width: 46px; height: 53px; flex-shrink: 0;
+  border: 1px solid var(--rule); border-radius: 8px;
+  background: var(--card); padding: 5px;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: transform 0.35s var(--ease), border-color 0.2s;
+}
+.thumb i { height: 21px; border-radius: 4px; background: var(--rule); display: block; transition: background 0.2s; }
+.thumb b { height: 3px; border-radius: 2px; background: var(--rule); display: block; }
+.thumb b:last-child { width: 70%; }
+a.item:hover .thumb { transform: translateX(3px) rotate(-3deg); border-color: var(--dim); }
+a.item:hover .thumb i { background: var(--dim); }
+.item-title { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.35; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+a.item:hover .item-title { text-decoration-color: var(--dim); }
+.item-meta { font-size: 14px; color: var(--mid); line-height: 1.4; }
+
+/* ── EXPERIENCE ──────────────────── */
+.exp { display: flex; flex-direction: column; gap: 20px; }
+.exp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.exp-title { font-size: 15px; font-weight: 500; color: var(--ink); }
+.exp-desc  { font-size: 14px; color: var(--mid); line-height: 1.5; }
+.exp-when  { font-size: 14px; color: var(--mid); white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 520px) { .exp-row { flex-direction: column; gap: 2px; } }
+
+/* ── CONTACT PILL ────────────────── */
+.contact-note { margin-bottom: 14px; }
+.pill-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 56px; padding: 0 8px 0 18px;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--card);
+}
+.pill-email { font-size: 15px; color: var(--mid); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color 0.2s; }
+.pill-email:hover { color: var(--ink); }
+.pill-btn {
+  flex-shrink: 0; height: 40px; padding: 0 18px;
+  display: inline-flex; align-items: center;
+  border-radius: 999px; font-size: 13px; font-weight: 500;
+  background: var(--btn-solid); color: var(--btn-ink);
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+}
+.pill-btn:hover { opacity: 0.88; }
+
+footer { margin-top: 96px; font-size: 13px; color: var(--dim); }
+kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--mid); }
+
+/* ── X-RAY: see underneath ───────── */
+[data-x] { position: relative; outline: 1px dashed transparent; outline-offset: 5px; transition: outline-color 0.35s; }
+html.xray [data-x] { outline-color: var(--dim); }
+[data-x]::before {
+  content: attr(data-x);
+  position: absolute; left: 10px; top: -5px; transform: translateY(-50%);
+  padding: 0 6px;
+  background: var(--bg); color: var(--mid);
+  font: 10px/1.7 var(--mono); letter-spacing: 0.02em; white-space: nowrap;
+  max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none; z-index: 3;
+  transition: opacity 0.35s;
+}
+html.xray [data-x]::before { opacity: 1; }
+html.xray .card::before { background: var(--bg); }
+
+.hud {
+  position: fixed; left: 24px; bottom: 28px; z-index: 20;
+  font: 11px/1.75 var(--mono); color: var(--mid);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s;
+}
+.hud b { color: var(--ink); font-weight: 500; }
+.hud span { color: var(--dim); display: inline-block; width: 74px; }
+html.xray .hud { opacity: 1; }
+@media (max-width: 1010px) { .hud { display: none; } }
+
+/* ── FLOATING DOCK ───────────────── */
+.dock {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+  z-index: 30;
+  display: flex; align-items: center; gap: 2px;
+  padding: 6px;
+  border: 2px solid var(--rule); border-radius: 999px;
+  background: var(--bg); box-shadow: var(--shadow);
+}
+.js .dock { animation: rise 0.8s var(--ease) var(--intro-end, 1.3s) both; }
+.dock-ring { position: absolute; left: -2px; top: -2px; pointer-events: none; overflow: visible; }
+.dock-ring rect { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.dock-sep { width: 1px; height: 18px; background: var(--rule); margin: 0 4px; flex-shrink: 0; }
+
+.dock a, .dock button {
+  position: relative;
+  height: 38px; min-width: 38px; padding: 0 11px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; font: inherit; cursor: pointer;
+  border-radius: 999px; font-size: 14px; color: var(--mid);
+  transition: background 0.3s, color 0.3s, padding 0.35s var(--ease);
+}
+.dock a:hover, .dock button:hover { color: var(--ink); }
+.dock svg { width: 17px; height: 17px; flex-shrink: 0; }
+.dock a span {
+  max-width: 0; margin-left: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  transition: max-width 0.35s var(--ease), margin-left 0.35s var(--ease), opacity 0.2s;
+}
+.dock a.active { background: var(--btn-solid); color: var(--btn-ink); padding: 0 16px 0 13px; }
+.dock a.active span { max-width: 90px; margin-left: 7px; opacity: 1; }
+.dock button.on { background: var(--btn-solid); color: var(--btn-ink); }
+.dock button.nudge { animation: nudge 1.5s ease-out 3.4s 3; }
+@keyframes nudge { 0% { box-shadow: 0 0 0 0 var(--dim); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
+.dock a:not(.active)::after, .dock button:not(.on)::after {
+  content: attr(data-label);
+  position: absolute; bottom: calc(100% + 14px); left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 5px 10px; border-radius: 8px;
+  background: var(--btn-solid); color: var(--btn-ink);
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+@media (hover: hover) {
+  .dock a:not(.active):hover::after, .dock a:not(.active):focus-visible::after,
+  .dock button:not(.on):hover::after, .dock button:not(.on):focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 }
 
-/* ── TIMELINE ──────────────────────────── */
-.tl { display: flex; flex-direction: column; }
-.tl-row {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid #f0f0f0;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-.tl-row:last-child { border-bottom: none; padding-bottom: 0; }
-.tl-year { font-size: 13px; color: #bbb; padding-top: 1px; }
-.tl-right strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: #111;
-  margin-bottom: 5px;
+@media (max-width: 380px) {
+  .dock { padding: 5px; gap: 0; }
+  .dock a, .dock button { min-width: 34px; height: 36px; padding: 0 8px; }
+  .dock a.active { padding: 0 12px 0 10px; }
+  .dock a.active span { margin-left: 5px; }
+  .dock-sep { margin: 0 2px; }
 }
-.tl-right p {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.65;
-}
-.tl-refs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
-}
-.tl-refs a {
-  font-size: 12px;
-  color: #aaa;
-}
-.tl-refs a:hover { color: #111; }
-
 @media (max-width: 480px) {
-  .tl-row { grid-template-columns: 1fr; gap: 4px; }
-  .tl-year { font-size: 12px; }
-}
-
-.tl-right strong a {
-  color: #111;
-  border-bottom: 1px solid #e8e8e8;
-}
-.tl-right strong a:hover { border-bottom-color: #111; }
-.writing-all {
-  display: inline-block;
-  margin-top: 20px;
-  font-size: 13px;
-  color: #999;
-  border-bottom: 1px solid #e8e8e8;
-}
-.writing-all:hover { color: #111; border-bottom-color: #111; }
-
-.sidebar-edu {
-  font-size: 14px;
-  color: #aaa;
-  line-height: 1.55;
-  margin-top: 16px;
-}
-.contact-note {
-  font-size: 14px;
-  color: #999;
-  margin-bottom: 14px;
-}
-.contact-email {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  color: #111;
-  border-bottom: 1px solid #ddd;
-  display: inline-block;
-  line-height: 1.4;
-}
-.contact-email:hover { border-bottom-color: #111; }
-
-/* ── MOBILE ────────────────────────────── */
-@media (max-width: 720px) {
-  .sidebar {
-    position: static;
-    height: auto;
-    padding: 36px 24px 28px;
-    border-bottom: 1px solid #e8e8e8;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-  .sidebar-name { width: 100%; font-size: 1.3rem; margin-bottom: 8px; }
-  .sidebar-role, .sidebar-location { width: 100%; }
-  .sidebar-location { margin-bottom: 16px; }
-  .sidebar-divider { width: 100%; margin-bottom: 16px; }
-  .sidebar-avail { width: 100%; }
-  .sidebar-links { flex-direction: row; gap: 16px; margin-bottom: 16px; }
-  .stack-label, .stack-list { display: none; }
-  .content { padding: 36px 24px 72px; }
-  .content-intro { margin-bottom: 40px; padding-bottom: 36px; }
-  .sec { margin-bottom: 40px; padding-bottom: 40px; }
-}
-
-@media (max-width: 400px) {
-  .sidebar { padding: 28px 18px; }
-  .content { padding: 28px 18px 64px; }
+  .page { padding: 64px 20px 150px; }
+  section { margin-top: 88px; }
 }
 
 </style>
 </head>
 <body>
 
-<div class="layout">
+<main class="page" id="top">
 
-  <main class="content">
-  <!-- ── SIDEBAR ─────────────────────────── -->
-  <aside class="sidebar">
+  <button class="toggle" id="toggle" type="button" aria-label="Toggle light and dark theme">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
 
-    <h1 class="sidebar-name">Eugene Atinbire Ayine-nongre</h1>
-    <p class="sidebar-role">Backend Engineer — C# / .NET, Angular</p>
-    <p class="sidebar-location">Accra, Ghana</p>
+  <div class="avatar" data-x="div.avatar" aria-hidden="true">EA</div>
+  <h1 data-x="h1">Hey, I'm Eugene.</h1>
 
-    <div class="sidebar-divider"></div>
+  <p class="lead" data-x="p.lead">
+    I'm a <b>Software Engineer</b> who helps businesses build software they can <em>depend on</em>.
+    I design backend systems that stay up under heavy use, keep financial and patient data accurate,
+    and stay easy for a team to maintain long after launch.
+  </p>
+  <p class="lead" data-x="p.lead">
+    That has meant <b>billing that adds up</b> on a hospital platform, a production build cut from
+    <b>over five minutes to under thirty seconds</b>, and a rate limiter tested at
+    <b>10,000 concurrent requests</b>. I own features from database to interface, so you get one
+    accountable engineer instead of a chain of handoffs. See my code on
+    <a href="https://github.com/Ayine-nongre" target="_blank" rel="noopener">GitHub</a>,
+    find me on
+    <a href="https://linkedin.com/in/ayine-nongre" target="_blank" rel="noopener">LinkedIn</a>,
+    or
+    <a href="mailto:eugeneatinbire@gmail.com">email me</a>.
+  </p>
 
-    <p class="sidebar-avail">
-      <span class="avail-dot"></span>Open to contract &amp; freelance
-    </p>
+  <p class="status" data-x="p.status"><i></i>Open to remote contract and freelance work · Accra, Ghana</p>
+  <a class="cta" data-x="a.cta → mailto" href="mailto:eugeneatinbire@gmail.com">Let's Talk</a>
 
-    <div class="sidebar-links">
-      <a href="https://github.com/Ayine-nongre" target="_blank" rel="noopener">github.com/Ayine-nongre</a>
-      <a href="https://linkedin.com/in/ayine-nongre" target="_blank" rel="noopener">linkedin.com/in/ayine-nongre</a>
-    </div>
+  <!-- PROJECTS -->
+  <section id="projects" data-x="section#projects">
+    <h2 class="reveal">Projects</h2>
+    <div class="cards">
 
-    <p class="stack-label">Stack</p>
-    <div class="stack-list">
-      <span>C# / .NET · ASP.NET Core</span>
-      <span>Angular · Blazor</span>
-      <span>Node.js · Express · NestJS</span>
-      <span>SQL Server · MySQL · MongoDB</span>
-      <span>React Native</span>
-      <span>Redis · Docker · Git</span>
-    </div>
-
-    <div class="sidebar-divider" style="margin-top:auto; padding-top:28px;"></div>
-    <p class="sidebar-edu">BSc Computer Science<br>KNUST · 2024</p>
-
-  </aside>
-
-  <!-- ── CONTENT ─────────────────────────── -->
-
-    <p class="content-intro">
-      I build backend systems that hold up under load, under pressure, and under
-      the kind of scrutiny that comes when the data has to be right. My work spans
-      healthcare platforms, student management systems, and operational tools across
-      industries where reliability isn't optional. I own features end to end, write
-      infrastructure from scratch, and leave things documented well enough that the
-      next person doesn't need to call me.
-    </p>
-
-    <!-- WHAT I DO -->
-    <div class="sec">
-      <h2 class="sec-heading">What I do</h2>
-      <div class="prose">
-        <p>
-          <strong>Reliability by design.</strong> I think about load, failure modes, and
-          recovery before writing the first line not as a patch after something breaks.
-          Three infrastructure systems built and reviewed against that standard, in sequence.
-        </p>
-        <p>
-          <strong>Full feature ownership.</strong> API, front end, database schema, I can
-          own a feature end to end without the gaps that come from handing off between layers.
-        </p>
-        <p>
-          <strong>Healthcare experience.</strong> The EMR I work on handles patient records,
-          billing, and lab results. Wrong data has real consequences. That standard of care
-          is what I bring to other projects.
-        </p>
-        <p>
-          <strong>Clean handoff.</strong> Everything ships documented. Nothing leaves as a
-          black box.
-        </p>
+      <div class="card reveal" data-x="component · ProjectCard">
+        <div class="tilt"><div class="card-in">
+          <div class="face front">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M6 34a18 18 0 0 1 36 0"/><path d="M8.4 25l3.5 2M15 18.4l2 3.5M24 16v4M33 18.4l-2 3.5M39.6 25l-3.5 2"/><path d="M24 34l6.3-9"/><circle cx="24" cy="34" r="2.2"/><path d="M8 40h32"/></svg>
+            </div>
+            <div class="card-name">RateLimiter</div>
+            <div class="card-desc">10k concurrent requests.</div>
+          </div>
+          <div class="face back">
+            <div class="back-label">Underneath</div>
+            <ul><li>Token bucket + window</li><li>Redis + atomic Lua</li><li>ASP.NET Core middleware</li><li>k6 load tested</li></ul>
+            <a class="gh" href="https://github.com/Ayine-nongre/RateLimiter" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+        </div></div>
       </div>
-    </div>
 
-    <!-- WORK -->
-    <div class="sec" id="work">
-      <h2 class="sec-heading">Work</h2>
-      <table class="work-table">
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>What it is</th>
-            <th>Outcome</th>
-            <th>Status</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="td-name">RateLimiter</td>
-            <td class="td-what">Distributed rate limiter supporting 10,000 concurrent requests using Redis Lua scripts and ASP.NET Core middleware</td>
-            <td class="td-outcome">10k concurrent req</td>
-            <td class="td-status s">shipped</td>
-            <td class="td-link"><a href="https://github.com/Ayine-nongre/RateLimiter" target="_blank" rel="noopener">↗</a></td>
-          </tr>
-          <tr>
-            <td class="td-name">ApiGateway</td>
-            <td class="td-what">Configurable API gateway supporting reverse proxy, service discovery, circuit breaking and load balancing</td>
-            <td class="td-outcome">—</td>
-            <td class="td-status s">shipped</td>
-            <td class="td-link"><a href="https://github.com/Ayine-nongre/ApiGateway" target="_blank" rel="noopener">↗</a></td>
-          </tr>
-          <tr>
-            <td class="td-name">queryly</td>
-            <td class="td-what">Cross-platform CLI for SQL Server, PostgreSQL, SQLite and MySQL featuring query execution, schema inspection and connection management</td>
-            <td class="td-outcome">MIT licensed</td>
-            <td class="td-status s">shipped</td>
-            <td class="td-link"><a href="https://github.com/Ayine-nongre/queryly" target="_blank" rel="noopener">↗</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- EXPERIENCE -->
-    <div class="sec" id="experience">
-      <h2 class="sec-heading">Experience</h2>
-      <div class="tl">
-
-        <div class="tl-row">
-          <span class="tl-year">2025–</span>
-          <div class="tl-right">
-            <strong>Backend Engineer · Devnest Systems</strong>
-            <p>Working on an EMR platform used by hospitals. Built a billing system
-            handling co-pay splits, session-based billing, and bad debt tracking.
-            Integrated external accounting, insurance, and cloud reporting platforms.
-            Led the upgrade from .NET Core to .NET 9 and Angular 16 to 19.
-            Owns financial, operational, and inventory reporting infrastructure.</p>
+      <div class="card reveal" data-x="component · ProjectCard">
+        <div class="tilt"><div class="card-in">
+          <div class="face front">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="6" cy="24" r="2.5"/><path d="M8.5 24H16"/><rect x="16" y="14" width="14" height="20" rx="3"/><path d="M20 21h6M20 27h6"/><path d="M30 24h4M34 12v24M34 12h6M34 24h6M34 36h6"/><circle cx="42" cy="12" r="2"/><circle cx="42" cy="24" r="2"/><circle cx="42" cy="36" r="2"/></svg>
+            </div>
+            <div class="card-name">ApiGateway</div>
+            <div class="card-desc">Proxy and circuit breaking.</div>
           </div>
-        </div>
-
-        <div class="tl-row">
-          <span class="tl-year">2024–25</span>
-          <div class="tl-right">
-            <strong>Software Engineer · UITS, KNUST</strong>
-            <p>Helped migrate a desktop-based Student Management System to a modern
-            web platform using Blazor and C#. Worked across component design,
-            sprint planning, code review, and QA.</p>
+          <div class="face back">
+            <div class="back-label">Underneath</div>
+            <ul><li>Reverse proxy</li><li>Service discovery</li><li>Polly circuit breaking</li><li>Round-robin balancing</li></ul>
+            <a class="gh" href="https://github.com/Ayine-nongre/ApiGateway" target="_blank" rel="noopener">View on GitHub ↗</a>
           </div>
-        </div>
-
-        <div class="tl-row">
-          <span class="tl-year">2024–25</span>
-          <div class="tl-right">
-            <strong>Backend Engineer · Spicodex</strong>
-            <p>Led backend development on a waste management platform booking
-            services, real-time driver routing, and online payments built on
-            Node.js, Express, and MySQL. Also built the admin system for a dating
-            platform: user management, merchant payouts, dispute resolution, and
-            automated approval workflows.</p>
-          </div>
-        </div>
-
+        </div></div>
       </div>
-    </div>
 
-    <!-- WRITING -->
-    <div class="sec" id="writing">
-      <h2 class="sec-heading">Writing</h2>
-      <div class="tl">
-
-         <div class="tl-row">
-          <span class="tl-year">2026</span>
-          <div class="tl-right">
-            <strong>
-              <a href="https://ayinenongre.hashnode.dev/how-i-reduced-build-time-from-over-5-minutes-to-under-30-seconds-by-consolidating-400-entity-framework-migrations" target="_blank" rel="noopener">
-                How I Reduced Build Time from 5 Minutes to 30 Seconds by Consolidating 400+ EF Migrations ↗
-              </a>
-            </strong>
-            <p>A production case study on diagnosing and fixing accumulated Entity Framework migration debt consolidating 400+ migrations to cut build time by over 90%.</p>
+      <div class="card reveal" data-x="component · ProjectCard">
+        <div class="tilt"><div class="card-in">
+          <div class="face front">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="22" cy="11" rx="12" ry="4"/><path d="M10 11v22M34 11v22"/><path d="M10 22a12 4 0 0 0 24 0"/><path d="M10 33a12 4 0 0 0 24 0"/><rect class="fill" x="28" y="29" width="17" height="13" rx="2.5"/><path d="M32 33.5l3 2.5-3 2.5M37.5 39h4"/></svg>
+            </div>
+            <div class="card-name">queryly</div>
+            <div class="card-desc">One CLI, four databases.</div>
           </div>
-        </div>
-
-        <div class="tl-row">
-          <span class="tl-year">2026</span>
-          <div class="tl-right">
-            <strong>
-              <a href="https://ayinenongre.hashnode.dev/string-concatenation-vs-string-builder-and-memory-in-csharp" target="_blank" rel="noopener">
-                What String Concatenation Taught Me About Memory in C# ↗
-              </a>
-            </strong>
-            <p>A benchmarked look at how C# string immutability affects memory allocation showing a 30x difference between repeated concatenation and StringBuilder across 1,000 iterations, and why it matters at scale.</p>
+          <div class="face back">
+            <div class="back-label">Underneath</div>
+            <ul><li>SQL Server, PostgreSQL</li><li>SQLite, MySQL</li><li>Query execution</li><li>Schema inspection</li></ul>
+            <a class="gh" href="https://github.com/Ayine-nongre/queryly" target="_blank" rel="noopener">View on GitHub ↗</a>
           </div>
-        </div>
-
-        <div class="tl-row">
-          <span class="tl-year">2023</span>
-          <div class="tl-right">
-            <strong>
-              <a href="https://ayinenongre.hashnode.dev/sending-emails-to-users-from-your-server-using-nodemailer-nodejs-and-gmail-services" target="_blank" rel="noopener">
-                Sending Emails from Your Server with Nodemailer and Gmail ↗
-              </a>
-            </strong>
-            <p>A practical guide to setting up transactional email from a Node.js server using Nodemailer and Gmail's SMTP service, with working configuration and common pitfalls.</p>
-          </div>
-        </div>
-
+        </div></div>
       </div>
-      <a class="writing-all" href="https://ayinenongre.hashnode.dev" target="_blank" rel="noopener">All writing ↗</a>
-    </div>
 
-    <!-- CONTACT -->
-    <div class="sec" id="contact">
-      <h2 class="sec-heading">Contact</h2>
-      <p class="contact-note">Open to contract and freelance work, fully remote.</p>
-      <a class="contact-email" href="mailto:eugeneatinbire@gmail.com">
-        eugeneatinbire@gmail.com
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing" data-x="section#writing">
+    <h2 class="reveal">Writing</h2>
+    <div class="list">
+      <a class="item reveal" data-x="GET /writing/ef-migrations" href="https://ayinenongre.hashnode.dev/how-i-reduced-build-time-from-over-5-minutes-to-under-30-seconds-by-consolidating-400-entity-framework-migrations" target="_blank" rel="noopener">
+        <span class="thumb"><i></i><b></b><b></b></span>
+        <div><div class="item-title">Cutting a build from 5 minutes to 30 seconds</div><div class="item-meta">2026</div></div>
+      </a>
+      <a class="item reveal" data-x="GET /writing/task-queue" href="https://medium.com/@eugeneatinbire/building-a-distributed-task-queue-from-scratch-in-c-2e964f77fe35" target="_blank" rel="noopener">
+        <span class="thumb"><i></i><b></b><b></b></span>
+        <div><div class="item-title">Building a distributed task queue in C#</div><div class="item-meta">2026</div></div>
+      </a>
+      <a class="item reveal" data-x="GET /writing/idempotency" href="https://medium.com/@eugeneatinbire/the-bug-that-taught-me-why-distributed-systems-are-hard-c7b47f12c8f7" target="_blank" rel="noopener">
+        <span class="thumb"><i></i><b></b><b></b></span>
+        <div><div class="item-title">The bug that taught me why distributed systems are hard</div><div class="item-meta">2026</div></div>
+      </a>
+      <a class="item reveal" data-x="GET /writing/string-memory" href="https://ayinenongre.hashnode.dev/string-concatenation-vs-string-builder-and-memory-in-csharp" target="_blank" rel="noopener">
+        <span class="thumb"><i></i><b></b><b></b></span>
+        <div><div class="item-title">What string concatenation taught me about memory</div><div class="item-meta">2026</div></div>
+      </a>
+      <a class="item reveal" data-x="GET /writing" href="https://medium.com/@eugeneatinbire" target="_blank" rel="noopener">
+        <span class="thumb"><i></i><b></b><b></b></span>
+        <div class="item-title">See All</div>
       </a>
     </div>
+  </section>
 
-  </main>
+  <!-- EXPERIENCE -->
+  <section id="experience" data-x="section#experience">
+    <h2 class="reveal">Experience</h2>
+    <div class="exp">
+      <div class="exp-row reveal" data-x="role · 2025 – now">
+        <div><div class="exp-title">Backend Engineer, Devnest Systems</div><div class="exp-desc">EMR platform for hospitals: billing, insurance integrations, reporting, patient app backend.</div></div>
+        <span class="exp-when">2025 – Present</span>
+      </div>
+      <div class="exp-row reveal" data-x="role · 2024 – 25">
+        <div><div class="exp-title">Software Engineer, UITS, KNUST</div><div class="exp-desc">Moved a desktop student management system to the web with Blazor and C#.</div></div>
+        <span class="exp-when">2024 – 25</span>
+      </div>
+      <div class="exp-row reveal" data-x="role · 2024 – 25">
+        <div><div class="exp-title">Backend Engineer, Spicodex</div><div class="exp-desc">Waste management platform with live driver routing and payments, plus a dating platform admin system.</div></div>
+        <span class="exp-when">2024 – 25</span>
+      </div>
+      <div class="exp-row reveal" data-x="education · 2024">
+        <div><div class="exp-title">BSc Computer Science, KNUST</div></div>
+        <span class="exp-when">2024</span>
+      </div>
+    </div>
+  </section>
 
+  <!-- CONTACT -->
+  <section id="contact" data-x="section#contact">
+    <h2 class="reveal">Contact</h2>
+    <p class="contact-note reveal">Open to contract and freelance work, fully remote.</p>
+    <div class="pill-box reveal" data-x="div.pill → mailto">
+      <a class="pill-email" href="mailto:eugeneatinbire@gmail.com">eugeneatinbire@gmail.com</a>
+      <a class="pill-btn" href="mailto:eugeneatinbire@gmail.com">Email me</a>
+    </div>
+  </section>
+
+  <footer class="reveal">© 2026 Eugene Atinbire Ayine-nongre · Press <kbd>X</kbd> to see underneath</footer>
+
+</main>
+
+<!-- X-RAY READOUT -->
+<div class="hud" aria-hidden="true">
+  <div><b>x-ray on</b> · press X to exit</div>
+  <div><span>viewport</span><b id="hudView">—</b></div>
+  <div><span>scroll</span><b id="hudScroll">—</b></div>
+  <div><span>section</span><b id="hudSection">—</b></div>
+  <div><span>theme</span><b id="hudTheme">—</b></div>
 </div>
+
+<!-- FLOATING DOCK -->
+<nav class="dock" id="dock" aria-label="Page navigation">
+  <svg class="dock-ring" id="dockRing" aria-hidden="true"><rect id="dockRingRect" pathLength="100"/></svg>
+  <a href="#top" data-label="Home · 1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#projects" data-label="Projects · 2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+    <span>Projects</span>
+  </a>
+  <a href="#writing" data-label="Writing · 3">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+    <span>Writing</span>
+  </a>
+  <a href="#experience" data-label="Experience · 4">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+    <span>Experience</span>
+  </a>
+  <a href="#contact" data-label="Contact · 5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span>Contact</span>
+  </a>
+  <i class="dock-sep"></i>
+  <button type="button" id="xrayBtn" class="nudge" data-label="See underneath · X" aria-pressed="false" aria-label="Toggle x-ray view">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+  </button>
+</nav>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canHover = window.matchMedia('(hover: hover)').matches;
+
+  /* ── Theme ─────────────────────── */
+  document.getElementById('toggle').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    hud();
+  });
+
+  /* ── Intro: words write themselves in ── */
+  if (!reduce) {
+    var n = 0;
+    document.querySelectorAll('h1, .lead').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], t;
+      while ((t = walker.nextNode())) { if (t.nodeValue.trim()) nodes.push(t); }
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span');
+          s.className = 'w'; s.style.setProperty('--i', n++); s.textContent = part;
+          frag.appendChild(s);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+    root.style.setProperty('--intro-end', (n * 14 + 350) + 'ms');
+  }
+
+  /* ── Scroll reveal + heading decode ── */
+  var chars = '01{}<>/#_$';
+  function decode(el) {
+    var txt = el.getAttribute('data-t') || el.textContent;
+    el.setAttribute('data-t', txt); el.setAttribute('aria-label', txt);
+    var f = 0, total = 16;
+    var id = setInterval(function () {
+      var out = '';
+      for (var i = 0; i < txt.length; i++) {
+        out += (txt[i] === ' ' || i < (f / total) * txt.length) ? txt[i] : chars[(Math.random() * chars.length) | 0];
+      }
+      el.textContent = out;
+      if (++f > total) { clearInterval(id); el.textContent = txt; }
+    }, 30);
+  }
+  var revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(function (el) {
+    var sibs = el.parentNode.querySelectorAll(':scope > .reveal');
+    el.style.setProperty('--d', Math.min(Array.prototype.indexOf.call(sibs, el), 5) * 70 + 'ms');
+  });
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if (e.target.tagName === 'H2') decode(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ── Cursor lens (dot grid) + magnetic buttons ── */
+  var mx = -400, my = -400, raf = null;
+  var magnets = Array.prototype.slice.call(document.querySelectorAll('.cta, .pill-btn'));
+  function frame() {
+    raf = null;
+    root.style.setProperty('--mx', mx + 'px');
+    root.style.setProperty('--my', my + 'px');
+    if (reduce) return;
+    magnets.forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      var dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      var d = Math.sqrt(dx * dx + dy * dy);
+      b.style.transform = d < 110 ? 'translate(' + (dx * 0.22).toFixed(1) + 'px,' + (dy * 0.3).toFixed(1) + 'px)' : '';
+    });
+  }
+  if (canHover) {
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { mx = my = -400; if (!raf) raf = requestAnimationFrame(frame); });
+  }
+
+  /* ── Cards: tilt, and tap-to-flip on touch ── */
+  var cards = document.querySelectorAll('.card');
+  cards.forEach(function (card) {
+    var tilt = card.querySelector('.tilt');
+    if (canHover && !reduce) {
+      card.addEventListener('pointermove', function (e) {
+        if (root.classList.contains('xray')) return;
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = 'rotateX(' + (-y * 9).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+    }
+    if (!canHover) {
+      card.addEventListener('click', function (e) {
+        if (!card.classList.contains('flipped')) {
+          e.preventDefault();
+          cards.forEach(function (c) { c.classList.remove('flipped'); });
+          card.classList.add('flipped');
+        }
+      });
+    }
+  });
+  if (!canHover) {
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.card')) cards.forEach(function (c) { c.classList.remove('flipped'); });
+    });
+  }
+
+  /* ── X-ray ─────────────────────── */
+  var xBtn = document.getElementById('xrayBtn');
+  function setXray(on) {
+    root.classList.toggle('xray', on);
+    xBtn.classList.toggle('on', on);
+    xBtn.classList.remove('nudge');
+    xBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    cards.forEach(function (c) { c.querySelector('.tilt').style.transform = ''; });
+    hud();
+  }
+  xBtn.addEventListener('click', function () { setXray(!root.classList.contains('xray')); });
+
+  /* ── Dock: sections, progress ring, keys ── */
+  var dock = document.getElementById('dock');
+  var links = Array.prototype.slice.call(dock.querySelectorAll('a'));
+  var names = ['home', 'projects', 'writing', 'experience', 'contact'];
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ringSvg = document.getElementById('dockRing'), ringRect = document.getElementById('dockRingRect');
+  var current = 0, pinned = null, pinnedY = null, settle = null;
+
+  function sizeRing() {
+    var w = dock.offsetWidth, h = dock.offsetHeight;
+    ringSvg.setAttribute('width', w); ringSvg.setAttribute('height', h);
+    ringRect.setAttribute('x', 1); ringRect.setAttribute('y', 1);
+    ringRect.setAttribute('width', w - 2); ringRect.setAttribute('height', h - 2);
+    ringRect.setAttribute('rx', (h - 2) / 2);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(sizeRing).observe(dock);
+  sizeRing();
+
+  function hud() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.round(Math.min(1, Math.max(0, window.scrollY / max)) * 100) : 0;
+    document.getElementById('hudView').textContent = window.innerWidth + ' × ' + window.innerHeight;
+    document.getElementById('hudScroll').textContent = p + '%';
+    document.getElementById('hudSection').textContent = names[current];
+    document.getElementById('hudTheme').textContent = root.getAttribute('data-theme');
+  }
+
+  function sync() {
+    var idx = 0;
+    if (pinned !== null) {
+      idx = pinned;
+    } else {
+      var line = Math.min(window.innerHeight * 0.3, 160);
+      targets.forEach(function (t, i) { if (t.getBoundingClientRect().top <= line) idx = i; });
+      if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 4) idx = targets.length - 1;
+    }
+    current = idx;
+    links.forEach(function (a, i) {
+      a.classList.toggle('active', i === idx);
+      if (i === idx) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    ringRect.style.strokeDashoffset = 100 - p * 100;
+    hud();
+  }
+  function onScroll() {
+    if (pinned !== null) {
+      clearTimeout(settle);
+      settle = setTimeout(function () { if (pinned !== null && pinnedY === null) pinnedY = window.scrollY; }, 150);
+      if (pinnedY !== null && Math.abs(window.scrollY - pinnedY) > 60) { pinned = null; pinnedY = null; }
+    }
+    sync();
+  }
+  function pin(i) { pinned = i; pinnedY = null; }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', sync);
+  links.forEach(function (a, i) { a.addEventListener('click', function () { pin(i); sync(); }); });
+  sync();
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'x' || e.key === 'X') { setXray(!root.classList.contains('xray')); return; }
+    var i = parseInt(e.key, 10) - 1;
+    if (i >= 0 && i < targets.length) {
+      pin(i); sync();
+      targets[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
