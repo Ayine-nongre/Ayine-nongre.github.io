@@ -2,3 +2,4 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4"
+gem "bigdecimal" # needed by Liquid, no longer bundled with Ruby 3.4+
