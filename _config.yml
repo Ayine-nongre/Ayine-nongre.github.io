@@ -9,3 +9,11 @@ defaults:
     values:
       layout: post
       permalink: /writing/:title/
+
+# Build files that should not be published
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - wrangler.jsonc
+  - node_modules
+  - vendor

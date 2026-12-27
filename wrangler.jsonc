@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ayinenongre",
+  "compatibility_date": "2026-12-17",
+  // Runs as part of `npx wrangler deploy`
+  "build": {
+    "command": "bundle install && bundle exec jekyll build"
+  },
+  "assets": {
+    "directory": "_site"
+  }
+}
