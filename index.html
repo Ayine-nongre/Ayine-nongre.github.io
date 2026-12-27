@@ -124,7 +124,10 @@ h1 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
   from { opacity: 0; translate: 0 10px; }
   to   { opacity: 1; translate: 0 0; }
 }
-.js .status, .js .cta { animation: rise 0.7s var(--ease) var(--intro-end, 1.5s) both; }
+.js .stack, .js .status, .js .cta { animation: rise 0.7s var(--ease) var(--intro-end, 1.5s) both; }
+
+.stack { font-size: 13px; color: var(--mid); margin-bottom: 16px; }
+.stack b { color: var(--ink); font-weight: 500; }
 
 .status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mid); margin: 4px 0 18px; }
 .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); display: block; position: relative; }
@@ -221,12 +224,16 @@ a.item:hover .item-title { text-decoration-color: var(--dim); }
 .item-meta { font-size: 14px; color: var(--mid); line-height: 1.4; }
 
 /* ── EXPERIENCE ──────────────────── */
-.exp { display: flex; flex-direction: column; gap: 20px; }
+.exp { display: flex; flex-direction: column; gap: 28px; }
 .exp-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .exp-title { font-size: 15px; font-weight: 500; color: var(--ink); }
 .exp-desc  { font-size: 14px; color: var(--mid); line-height: 1.5; }
+.exp-points { list-style: none; margin-top: 6px; font-size: 14px; color: var(--mid); line-height: 1.5; }
+.exp-points li { position: relative; padding-left: 14px; }
+.exp-points li + li { margin-top: 3px; }
+.exp-points li::before { content: '›'; position: absolute; left: 0; color: var(--dim); }
 .exp-when  { font-size: 14px; color: var(--mid); white-space: nowrap; flex-shrink: 0; }
-@media (max-width: 520px) { .exp-row { flex-direction: column; gap: 2px; } }
+@media (max-width: 520px) { .exp-row { flex-direction: column; gap: 2px; } .exp-when { order: -1; font-size: 13px; } }
 
 /* ── CONTACT PILL ────────────────── */
 .contact-note { margin-bottom: 14px; }
@@ -362,7 +369,7 @@ html.xray .hud { opacity: 1; }
   </p>
   <p class="lead" data-x="p.lead">
     That has meant <b>billing that adds up</b> on a hospital platform, a production build cut from
-    <b>over five minutes to under thirty seconds</b>, and a rate limiter tested at
+    <b>45 minutes to under five</b>, and a rate limiter tested at
     <b>10,000 concurrent requests</b>. I own features from database to interface, so you get one
     accountable engineer instead of a chain of handoffs. See my code on
     <a href="https://github.com/Ayine-nongre" target="_blank" rel="noopener">GitHub</a>,
@@ -372,6 +379,7 @@ html.xray .hud { opacity: 1; }
     <a href="mailto:eugeneatinbire@gmail.com">email me</a>.
   </p>
 
+  <p class="stack" data-x="p.stack"><b>C# / .NET, ASP.NET Core, Angular</b> · Blazor · Node.js · Express · NestJS · React Native · SQL Server · MySQL · MongoDB · Redis · Docker</p>
   <p class="status" data-x="p.status"><i></i>Open to remote contract and freelance work · Accra, Ghana</p>
   <a class="cta" data-x="a.cta → mailto" href="mailto:eugeneatinbire@gmail.com">Let's Talk</a>
 
@@ -438,23 +446,19 @@ html.xray .hud { opacity: 1; }
   <section id="writing" data-x="section#writing">
     <h2 class="reveal">Writing</h2>
     <div class="list">
-      <a class="item reveal" data-x="GET /writing/ef-migrations" href="https://ayinenongre.hashnode.dev/how-i-reduced-build-time-from-over-5-minutes-to-under-30-seconds-by-consolidating-400-entity-framework-migrations" target="_blank" rel="noopener">
+      <a class="item reveal" data-x="GET /writing/ef-migrations" href="/writing/ef-migrations/">
         <span class="thumb"><i></i><b></b><b></b></span>
         <div><div class="item-title">Cutting a build from 5 minutes to 30 seconds</div><div class="item-meta">2026</div></div>
       </a>
-      <a class="item reveal" data-x="GET /writing/task-queue" href="https://medium.com/@eugeneatinbire/building-a-distributed-task-queue-from-scratch-in-c-2e964f77fe35" target="_blank" rel="noopener">
+      <a class="item reveal" data-x="GET /writing/task-queue" href="/writing/task-queue/">
         <span class="thumb"><i></i><b></b><b></b></span>
         <div><div class="item-title">Building a distributed task queue in C#</div><div class="item-meta">2026</div></div>
       </a>
-      <a class="item reveal" data-x="GET /writing/idempotency" href="https://medium.com/@eugeneatinbire/the-bug-that-taught-me-why-distributed-systems-are-hard-c7b47f12c8f7" target="_blank" rel="noopener">
-        <span class="thumb"><i></i><b></b><b></b></span>
-        <div><div class="item-title">The bug that taught me why distributed systems are hard</div><div class="item-meta">2026</div></div>
-      </a>
-      <a class="item reveal" data-x="GET /writing/string-memory" href="https://ayinenongre.hashnode.dev/string-concatenation-vs-string-builder-and-memory-in-csharp" target="_blank" rel="noopener">
+      <a class="item reveal" data-x="GET /writing/string-memory" href="/writing/string-memory/">
         <span class="thumb"><i></i><b></b><b></b></span>
         <div><div class="item-title">What string concatenation taught me about memory</div><div class="item-meta">2026</div></div>
       </a>
-      <a class="item reveal" data-x="GET /writing" href="https://medium.com/@eugeneatinbire" target="_blank" rel="noopener">
+      <a class="item reveal" data-x="GET /writing" href="/writing/">
         <span class="thumb"><i></i><b></b><b></b></span>
         <div class="item-title">See All</div>
       </a>
@@ -466,15 +470,29 @@ html.xray .hud { opacity: 1; }
     <h2 class="reveal">Experience</h2>
     <div class="exp">
       <div class="exp-row reveal" data-x="role · 2025 – now">
-        <div><div class="exp-title">Backend Engineer, Devnest Systems</div><div class="exp-desc">EMR platform for hospitals: billing, insurance integrations, reporting, patient app backend.</div></div>
+        <div><div class="exp-title">Backend Engineer, Devnest Systems</div><div class="exp-desc">EMR platform for hospitals: billing, insurance integrations, reporting, patient app backend.</div>
+          <ul class="exp-points">
+            <li>Built the billing system: co-pay splits, session-based billing and bad debt tracking.</li>
+            <li>Led the upgrade from .NET Core to .NET 9 and Angular 16 to 19.</li>
+            <li>Cut the production build from 45 minutes to under 5 by consolidating 400+ EF migrations.</li>
+            <li>Integrated external accounting, insurance and cloud reporting platforms.</li>
+          </ul></div>
         <span class="exp-when">2025 – Present</span>
       </div>
       <div class="exp-row reveal" data-x="role · 2024 – 25">
-        <div><div class="exp-title">Software Engineer, UITS, KNUST</div><div class="exp-desc">Moved a desktop student management system to the web with Blazor and C#.</div></div>
+        <div><div class="exp-title">Software Engineer, UITS, KNUST</div><div class="exp-desc">Student management system for the university.</div>
+          <ul class="exp-points">
+            <li>Helped move it from a desktop app to a modern web platform with Blazor and C#.</li>
+            <li>Worked across component design, sprint planning, code review and QA.</li>
+          </ul></div>
         <span class="exp-when">2024 – 25</span>
       </div>
       <div class="exp-row reveal" data-x="role · 2024 – 25">
-        <div><div class="exp-title">Backend Engineer, Spicodex</div><div class="exp-desc">Waste management platform with live driver routing and payments, plus a dating platform admin system.</div></div>
+        <div><div class="exp-title">Backend Engineer, Spicodex</div><div class="exp-desc">Waste management platform, plus the admin system for a dating platform.</div>
+          <ul class="exp-points">
+            <li>Led the waste management backend: bookings, real-time driver routing and online payments on Node.js, Express and MySQL.</li>
+            <li>Built the dating platform's admin system: merchant payouts, dispute resolution and automated approvals.</li>
+          </ul></div>
         <span class="exp-when">2024 – 25</span>
       </div>
       <div class="exp-row reveal" data-x="education · 2024">

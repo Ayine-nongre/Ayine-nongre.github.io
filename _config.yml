@@ -1,0 +1,11 @@
+title: Eugene Atinbire Ayine-nongre
+url: https://ayine-nongre.github.io
+
+# _posts/2026-07-28-ef-migrations.md is served at /writing/ef-migrations/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /writing/:title/

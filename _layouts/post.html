@@ -1,0 +1,14 @@
+---
+layout: default
+---
+  <article>
+    <header class="head">
+      {% assign words = content | strip_html | number_of_words %}
+      <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ words | divided_by: 200 | plus: 1 }} min read</p>
+      <h1>{{ page.title | escape }}</h1>
+      <svg class="scribble" viewBox="0 0 210 12" aria-hidden="true"><path d="M3 7C40 2 70 10 105 5s70-2 102 1"/></svg>
+    </header>
+    <div class="post">
+{{ content }}
+    </div>
+  </article>
